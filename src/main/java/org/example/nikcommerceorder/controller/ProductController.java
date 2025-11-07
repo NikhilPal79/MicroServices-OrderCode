@@ -16,14 +16,9 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-    Logger logger = LoggerFactory.getLogger(ProductController.class);
-    /// this loggerFactory is examples of signleton design pattern bcz of single bean for whole code
 
     @PostMapping()
     public Product addProduct(@RequestBody Product product){
-        logger.info(Instant.now()+ " Class: productController Method: addProduct started executing with Parameters " + product);
-        Product addedProduct = productService.addProduct(product);
-        logger.info(Instant.now()+ " Class: productController Method: addProduct started executing with Parameters " + product);
         return productService.addProduct(product);
     }
 
